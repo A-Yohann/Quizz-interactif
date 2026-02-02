@@ -4,50 +4,88 @@ body {
     color: #eee;
     text-align: center;
     padding: 20px;
+    margin: 0;
 }
 
 h1 {
     margin-bottom: 20px;
+    font-size: 1.5rem;
 }
 
 .joueurs {
     display: flex;
     justify-content: space-around;
     margin-bottom: 30px;
+    gap: 10px;
+}
+
+.joueur {
+    flex: 1;
 }
 
 .joueur h2 {
     font-size: 20px;
+    margin: 10px 0;
 }
 
 #question-container {
     margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+#question {
+    font-size: 1.2rem;
+    line-height: 1.4;
 }
 
 #reponses {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
+    align-items: stretch;
     gap: 10px;
     margin-top: 15px;
+    padding: 0 10px;
 }
 
 .reponse {
     background-color: #333;
-    padding: 10px 15px;
+    padding: 15px 20px;
     border-radius: 6px;
     cursor: pointer;
     transition: 0.2s;
+    font-size: 1rem;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.reponse:hover {
+.reponse:hover,
+.reponse:active {
     background-color: #e67e22;
 }
 
 #message {
-    font-size: 22px;
+    font-size: 1.3rem;
     font-weight: bold;
     margin: 20px 0;
+    padding: 0 10px;
+}
+
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px 0;
+}
+
+button:hover,
+button:active {
+    background-color: #2980b9;
 }
 
 #animation {
@@ -71,4 +109,64 @@ h1 {
 @keyframes tirer {
     from {transform: translate(0,0);}
     to {transform: translate(var(--dx), var(--dy)); opacity: 0;}
+}
+
+/* Media queries pour tablettes */
+@media (min-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    #question {
+        font-size: 1.4rem;
+    }
+    
+    #reponses {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .reponse {
+        flex: 0 1 45%;
+        max-width: 300px;
+    }
+}
+
+/* Media queries pour desktop */
+@media (min-width: 1024px) {
+    #reponses {
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .reponse {
+        flex: 0 1 30%;
+    }
+}
+
+/* Optimisations pour petits écrans */
+@media (max-width: 360px) {
+    body {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 1.3rem;
+    }
+    
+    .joueur h2 {
+        font-size: 16px;
+    }
+    
+    #vies1, #vies2 {
+        display: block;
+        font-size: 1.2rem;
+    }
+    
+    .reponse {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
 }
