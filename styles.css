@@ -1,0 +1,74 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1a1a1a;
+    color: #eee;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.joueurs {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+}
+
+.joueur h2 {
+    font-size: 20px;
+}
+
+#question-container {
+    margin-bottom: 20px;
+}
+
+#reponses {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.reponse {
+    background-color: #333;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reponse:hover {
+    background-color: #e67e22;
+}
+
+#message {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+#animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.rayon {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: gold;
+    border-radius: 50%;
+    animation: tirer 0.6s linear forwards;
+}
+
+@keyframes tirer {
+    from {transform: translate(0,0);}
+    to {transform: translate(var(--dx), var(--dy)); opacity: 0;}
+}
